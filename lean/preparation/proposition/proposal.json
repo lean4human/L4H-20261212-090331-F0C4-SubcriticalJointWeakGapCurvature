@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a cap $c$ and gap weights $\\beta,\\gamma$, write $p=1-cu$, $q=1-cv$ and $\\sigma=2-cu-cv$. Use the normalized cost with unit anchor weight.\n\n$$\nF_{c,\\beta,\\gamma}(u,v)=\n\\frac{q^2+3}{2u^2v\\sigma}\n+\\frac{p^2+pq+q^2-p-q+3}{2uv^2\\sigma}\n+\\beta\\frac{q^2+3}{u^2(2-cu)(v-u)\\sigma}\n+\\gamma\\frac{p^2+3}{v^2(2-cv)(v-u)\\sigma}.\n$$",
+      "id": "normalized-cost",
+      "lean_fragment": "noncomputable def subcriticalNormalizedCost\n    (α β γ c : ℝ) (z : ℝ × ℝ) : ℝ :=\n  let u := z.1\n  let v := z.2\n  let p := 1 - c * u\n  let q := 1 - c * v\n  let s := 2 - c * u - c * v\n  α * ((q ^ 2 + 3) / (2 * u ^ 2 * v * s) +\n    (p ^ 2 + p * q + q ^ 2 - p - q + 3) / (2 * u * v ^ 2 * s)) +\n  β * ((q ^ 2 + 3) / (u ^ 2 * (2 - c * u) * (v - u) * s)) +\n  γ * ((p ^ 2 + 3) / (v ^ 2 * (2 - c * v) * (v - u) * s))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $\\varepsilon>0$, use the cap $c(\\varepsilon)$ and the split of total gap weight $\\varepsilon$ specified in the assumptions. Define the infimum over ordered sample depths and Euclidean unit directions by\n\n$$\nQ(\\varepsilon)=\n\\inf_{\\substack{0<u<v\\le 1\\\\ d_1^2+d_2^2=1}}\n\\left.\\frac{d^2}{dt^2}\n F_{c(\\varepsilon),\\,\\varepsilon\\theta(\\varepsilon),\\,\\varepsilon(1-\\theta(\\varepsilon))}\n (u+td_1,v+td_2)\\right|_{t=0}.\n$$",
+      "id": "directional-infimum",
+      "lean_fragment": "def subcriticalCappedUnitDirections : Set ((ℝ × ℝ) × (ℝ × ℝ)) :=\n  {p | (0 < p.1.1 ∧ p.1.1 < p.1.2 ∧ p.1.2 ≤ 1) ∧ p.2.1 ^ 2 + p.2.2 ^ 2 = 1}\n\nnoncomputable def subcriticalOptimalCurvature (β γ c : ℝ) : ℝ :=\n  sInf ((fun p : (ℝ × ℝ) × (ℝ × ℝ) =>\n    iteratedDeriv 2 (fun r : ℝ => subcriticalNormalizedCost 1 β γ c (r • p.2 + p.1)) 0)\n    '' subcriticalCappedUnitDirections)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\rho$ be the root in $(0,1)$ of $40-76x+53x^2-24x^3=0$. As $\\varepsilon\\to0^+$, assume $c(\\varepsilon)\\to\\rho$ and eventually $0<c(\\varepsilon)<\\rho$.",
+      "id": "root-and-cap",
+      "lean_fragment": "def subcriticalRadialNumerator (c : ℝ) : ℝ :=\n  40 - 76 * c + 53 * c ^ 2 - 24 * c ^ 3\n\nnoncomputable def subcriticalDiagonalCurvature (c m : ℝ) : ℝ :=\n  (8 - 7 * c * m + 6 * (c * m) ^ 2) / (2 * (1 - c * m) * m ^ 5)\n\nnoncomputable def subcriticalLeadingGap (c m : ℝ) : ℝ :=\n  ((c * m) ^ 2 - 2 * c * m + 4) / (4 * m ^ 2 * (2 - c * m) * (1 - c * m))\n\nnoncomputable def subcriticalLimitSlope (rho : ℝ) : ℝ :=\n  rho * (76 - 106 * rho + 72 * rho ^ 2) / (2 * (1 - rho) ^ 2)\n\ndef SubcriticalJointWeakGapClaim : Prop :=\n  ∀ (rho : ℝ), rho ∈ Ioo 0 1 → subcriticalRadialNumerator rho = 0 →\n  ∀ (cap : ℝ → ℝ), Tendsto cap (𝓝[>] 0) (𝓝 rho) →\n    (∀ᶠ e in 𝓝[>] 0, cap e ∈ Ioo 0 rho) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\delta(\\varepsilon)=\\rho/c(\\varepsilon)-1$ and assume $\\varepsilon/\\delta(\\varepsilon)^5\\to0$. The share $\\theta(\\varepsilon)$ is eventually in $[0,1]$, with both endpoints allowed. The two gap weights are $\\varepsilon\\theta(\\varepsilon)$ and $\\varepsilon(1-\\theta(\\varepsilon))$.",
+      "id": "share-and-rate",
+      "lean_fragment": "  ∀ (share : ℝ → ℝ), (∀ᶠ e in 𝓝[>] 0, share e ∈ Icc 0 1) →\n  let delta (e : ℝ) := rho / cap e - 1\n  Tendsto (fun e => e / (delta e) ^ 5) (𝓝[>] 0) (𝓝 0) →\n  let A := subcriticalLimitSlope rho\n  let b := subcriticalLeadingGap rho 1\n  let k := (3 * b / A) ^ ((4 : ℝ)⁻¹)\n  let L := (4 / 3) * A * k\n  Tendsto (fun e => (subcriticalOptimalCurvature (e * share e) (e * (1 - share e)) (cap e) -\n    subcriticalDiagonalCurvature (cap e) 1) / ((delta e) ^ (3 / 4 : ℝ) * e ^ (1 / 4 : ℝ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At the same cap, subtract the pure-anchor infimum $q_c(1)=(8-7c+6c^2)/(2(1-c))$. Define $b$ and $D$ using the radial threshold $\\rho$.",
+      "id": "pure-anchor-baseline",
+      "lean_fragment": "noncomputable def subcriticalDiagonalCurvature (c m : ℝ) : ℝ :=\n  (8 - 7 * c * m + 6 * (c * m) ^ 2) / (2 * (1 - c * m) * m ^ 5)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nb=\\frac{\\rho^2-2\\rho+4}{4(2-\\rho)(1-\\rho)},\\qquad\nD=\\frac{\\rho(76-106\\rho+72\\rho^2)}{4(1-\\rho)^2}.\n$$",
+      "id": "coefficients",
+      "lean_fragment": "noncomputable def subcriticalLeadingGap (c m : ℝ) : ℝ :=\n  ((c * m) ^ 2 - 2 * c * m + 4) / (4 * m ^ 2 * (2 - c * m) * (1 - c * m))\n\nnoncomputable def subcriticalLimitSlope (rho : ℝ) : ℝ :=\n  rho * (76 - 106 * rho + 72 * rho ^ 2) / (2 * (1 - rho) ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\lim_{\\varepsilon\\to 0^+}\n\\frac{Q(\\varepsilon)-q_{c(\\varepsilon)}(1)}\n{\\delta(\\varepsilon)^{3/4}\\varepsilon^{1/4}}\n=\n\\min_{y>0}\\left(2Dy+\\frac{b}{y^3}\\right)\n=\n\\frac{8D}{3}\\left(\\frac{3b}{2D}\\right)^{1/4}.\n$$",
+      "id": "joint-limit",
+      "lean_fragment": "  let A := subcriticalLimitSlope rho\n  let b := subcriticalLeadingGap rho 1\n  let k := (3 * b / A) ^ ((4 : ℝ)⁻¹)\n  let L := (4 / 3) * A * k\n  Tendsto (fun e => (subcriticalOptimalCurvature (e * share e) (e * (1 - share e)) (cap e) -\n    subcriticalDiagonalCurvature (cap e) 1) / ((delta e) ^ (3 / 4 : ℝ) * e ^ (1 / 4 : ℝ)))\n    (𝓝[>] 0) (𝓝 L) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the following joint limit valid for every pair of paths satisfying the assumptions, with the scalar minimum attained at $y=(3b/(2D))^{1/4}$?\n\n$$\n\\lim_{\\varepsilon\\to 0^+}\n\\frac{Q(\\varepsilon)-q_{c(\\varepsilon)}(1)}\n{\\delta(\\varepsilon)^{3/4}\\varepsilon^{1/4}}\n=\n\\min_{y>0}\\left(2Dy+\\frac{b}{y^3}\\right)\n=\n\\frac{8D}{3}\\left(\\frac{3b}{2D}\\right)^{1/4}.\n$$",
+      "id": "attained-scalar-minimum",
+      "lean_fragment": "  let A := subcriticalLimitSlope rho\n  let b := subcriticalLeadingGap rho 1\n  let k := (3 * b / A) ^ ((4 : ℝ)⁻¹)\n  let L := (4 / 3) * A * k\n  Tendsto (fun e => (subcriticalOptimalCurvature (e * share e) (e * (1 - share e)) (cap e) -\n    subcriticalDiagonalCurvature (cap e) 1) / ((delta e) ^ (3 / 4 : ℝ) * e ^ (1 / 4 : ℝ)))\n    (𝓝[>] 0) (𝓝 L) ∧\n  0 < k ∧ A * k + b / k ^ 3 = L ∧ ∀ y : ℝ, 0 < y → L ≤ A * y + b / y ^ 3",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-284a925eb2aa0de2d5188730e810e906d6ed50cb",
+  "reading": {
+    "en": {
+      "contribution": "The conjecture asks for an explicit limit after subtracting the pure anchor curvature at each current cap and rescaling by the relative cap gap and the total gap weight. It includes the value and a positive minimizer of the scalar comparison, for arbitrary admissible shares including both endpoints.",
+      "credit": "The bot account credited in Trureturing issue 43639 publicly preregistered the conjecture and corrected its scalar coefficient. The later Trureturing theorem supplies the formal proof of the joint limit, and its Blueprint explains the lower estimate and matching trial.",
+      "motivation": "The cap approaches the radial threshold from below while the total gap weight vanishes. The question asks for the leading curvature correction when these changes happen along the same path.",
+      "statement": "For a cap $c$ and gap weights $\\beta,\\gamma$, write $p=1-cu$, $q=1-cv$ and $\\sigma=2-cu-cv$. Use the normalized cost with unit anchor weight.\n\n$$\nF_{c,\\beta,\\gamma}(u,v)=\n\\frac{q^2+3}{2u^2v\\sigma}\n+\\frac{p^2+pq+q^2-p-q+3}{2uv^2\\sigma}\n+\\beta\\frac{q^2+3}{u^2(2-cu)(v-u)\\sigma}\n+\\gamma\\frac{p^2+3}{v^2(2-cv)(v-u)\\sigma}.\n$$\n\nFor each $\\varepsilon>0$, use the cap $c(\\varepsilon)$ and the split of total gap weight $\\varepsilon$ specified in the assumptions. Define the infimum over ordered sample depths and Euclidean unit directions by\n\n$$\nQ(\\varepsilon)=\n\\inf_{\\substack{0<u<v\\le 1\\\\ d_1^2+d_2^2=1}}\n\\left.\\frac{d^2}{dt^2}\n F_{c(\\varepsilon),\\,\\varepsilon\\theta(\\varepsilon),\\,\\varepsilon(1-\\theta(\\varepsilon))}\n (u+td_1,v+td_2)\\right|_{t=0}.\n$$\n\nAt the same cap, subtract the pure-anchor infimum $q_c(1)=(8-7c+6c^2)/(2(1-c))$. Define $b$ and $D$ using the radial threshold $\\rho$.\n\n$$\nb=\\frac{\\rho^2-2\\rho+4}{4(2-\\rho)(1-\\rho)},\\qquad\nD=\\frac{\\rho(76-106\\rho+72\\rho^2)}{4(1-\\rho)^2}.\n$$\n\nIs the following joint limit valid for every pair of paths satisfying the assumptions, with the scalar minimum attained at $y=(3b/(2D))^{1/4}$?\n\n$$\n\\lim_{\\varepsilon\\to 0^+}\n\\frac{Q(\\varepsilon)-q_{c(\\varepsilon)}(1)}\n{\\delta(\\varepsilon)^{3/4}\\varepsilon^{1/4}}\n=\n\\min_{y>0}\\left(2Dy+\\frac{b}{y^3}\\right)\n=\n\\frac{8D}{3}\\left(\\frac{3b}{2D}\\right)^{1/4}.\n$$",
+      "title": "Joint weak-gap curvature below the radial threshold"
+    },
+    "zh": {
+      "contribution": "先减去当前采样上限下的纯锚点曲率，再用相对上限差的四分之三次幂和总间隙权重的四分之一次幂之积归一化。题目要求给出极限、对应标量问题的最小值和一个正的最小点，允许分配份额沿路径变化并取两个端点。",
+      "credit": "Trureturing 第 43639 号议题署名的机器人账号公开预登记了这一猜想并更正了标量系数。后续 Trureturing 形式化定理证明了联合极限，其蓝图说明了下界与匹配的试验构型。",
+      "motivation": "采样上限从下方趋近径向阈值时，总间隙权重也趋近于零。原问要求确定两种变化沿同一路径发生时的首项曲率修正。",
+      "statement": "给定上限 $c$ 和间隙权重 $\\beta,\\gamma$，记 $p=1-cu$、$q=1-cv$、$\\sigma=2-cu-cv$。取单位锚点权重，归一化代价为\n\n$$\nF_{c,\\beta,\\gamma}(u,v)=\n\\frac{q^2+3}{2u^2v\\sigma}\n+\\frac{p^2+pq+q^2-p-q+3}{2uv^2\\sigma}\n+\\beta\\frac{q^2+3}{u^2(2-cu)(v-u)\\sigma}\n+\\gamma\\frac{p^2+3}{v^2(2-cv)(v-u)\\sigma}.\n$$\n\n对每个 $\\varepsilon>0$，采用假设中指定的上限 $c(\\varepsilon)$ 和总间隙权重 $\\varepsilon$ 的分配。对有序采样深度和欧氏单位方向取下确界。\n\n$$\nQ(\\varepsilon)=\n\\inf_{\\substack{0<u<v\\le 1\\\\ d_1^2+d_2^2=1}}\n\\left.\\frac{d^2}{dt^2}\n F_{c(\\varepsilon),\\,\\varepsilon\\theta(\\varepsilon),\\,\\varepsilon(1-\\theta(\\varepsilon))}\n (u+td_1,v+td_2)\\right|_{t=0}.\n$$\n\n减去同一上限下的纯锚点曲率下确界 $q_c(1)=(8-7c+6c^2)/(2(1-c))$。用径向阈值 $\\rho$ 定义 $b$ 和 $D$。\n\n$$\nb=\\frac{\\rho^2-2\\rho+4}{4(2-\\rho)(1-\\rho)},\\qquad\nD=\\frac{\\rho(76-106\\rho+72\\rho^2)}{4(1-\\rho)^2}.\n$$\n\n对满足假设的任意两条路径，下列联合极限是否成立，且右边的变分极小值在 $y=(3b/(2D))^{1/4}$ 处取到？\n\n$$\n\\lim_{\\varepsilon\\to 0^+}\n\\frac{Q(\\varepsilon)-q_{c(\\varepsilon)}(1)}\n{\\delta(\\varepsilon)^{3/4}\\varepsilon^{1/4}}\n=\n\\min_{y>0}\\left(2Dy+\\frac{b}{y^3}\\right)\n=\n\\frac{8D}{3}\\left(\\frac{3b}{2D}\\right)^{1/4}.\n$$",
+      "title": "径向阈值下方的弱间隙曲率联合极限"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-090331-F0C4-SubcriticalJointWeakGapCurvature",
+  "review_scope": {
+    "boundary_cases": "The cap is eventually positive and strictly below the root. The share has both endpoints, and the scalar domain is strictly positive. The positive-weight neighborhood fixes the approach to zero.",
+    "correspondence": {
+      "conclusion": "The frozen proposition asserts the pathwise right-limit with the corrected explicit value, plus positivity of the named minimizer, attainment, and the lower bound over all positive scalar choices.",
+      "correspondence": "The issue and target use the same current cap in the Hessian and the centering term. The Lean radial slope is twice the coefficient in the issue. That substitution gives the corrected minimum and its explicit value.",
+      "definitions": "The frozen cost expands the pinned normalized cost at unit anchor weight. The directional infimum, diagonal baseline, leading gap, and radial coefficient use the corresponding pinned definitions.",
+      "hypotheses": "The root equation and interval, cap convergence and eventual strict subcriticality, closed share interval, and vanishing fifth-power ratio all appear in the frozen proposition.",
+      "reviewer": "site-review-sxLIy_fxF2RgUT7cq9Z2ZHZPCrQnU8oXbZC-kUWMH6M",
+      "scope": "The target is the entire corrected prediction of the public preregistration. Its two neighboring references address the fixed-cap and finite-offset regimes. The lower estimate and matching trial are proof obligations for the joint prediction.",
+      "source_statement": "Trureturing issue 43639 preregisters the joint curvature limit in Gap and prediction, clarifies the formal premises in Premise scope, and fixes the scalar closed form in Coefficient correction."
+    },
+    "dependencies": "The target uses Mathlib real powers, filters, directional derivatives, and real infima. The solution invokes the fixed Trureturing joint-limit theorem and proves the explicit scalar attainment and comparison in its second branch.",
+    "domains": "The root, path parameters, sample coordinates, directions, gap weights, and scalar variable are real. Sample depths are positive and strictly ordered, and the upper sample can equal one.",
+    "nonvacuity": "The pinned radial theorem supplies the root. A cap given by the root divided by one plus the one-sixth power of the positive weight gives an admissible rate, and either constant endpoint share is possible. The curvature domain contains ordered depths and a coordinate unit direction.",
+    "preparer": "site-publication-284a925eb2aa0de2d5188730e810e906d6ed50cb",
+    "reviewer": "site-review-sxLIy_fxF2RgUT7cq9Z2ZHZPCrQnU8oXbZC-kUWMH6M",
+    "source_sha256": "c5c41d4812e0d103d15dd4c2b02317d57619437f984f78ec91647412ee1bfc14",
+    "target_digest": "1f247c22136669e63a0d6743be38ee6d73d20d43575179c4c56a4b4fae2698ea"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "macstudio-3[bot]"
+    ],
+    "locator": "Trureturing issue 43639, Gap and prediction and Coefficient correction.",
+    "path": "README.md",
+    "prior_credit": "The issue records the scalar correction. Trureturing subsequently proved the full pathwise limit in Lean and documented the proof in its Blueprint.",
+    "revision": "284a925eb2aa0de2d5188730e810e906d6ed50cb",
+    "sha256": "c5c41d4812e0d103d15dd4c2b02317d57619437f984f78ec91647412ee1bfc14"
+  },
+  "source_digest": "c5c41d4812e0d103d15dd4c2b02317d57619437f984f78ec91647412ee1bfc14",
+  "sources": {
+    "README.md": {
+      "sha256": "c5c41d4812e0d103d15dd4c2b02317d57619437f984f78ec91647412ee1bfc14"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Set Filter Topology\n\nnoncomputable def subcriticalNormalizedCost\n    (α β γ c : ℝ) (z : ℝ × ℝ) : ℝ :=\n  let u := z.1\n  let v := z.2\n  let p := 1 - c * u\n  let q := 1 - c * v\n  let s := 2 - c * u - c * v\n  α * ((q ^ 2 + 3) / (2 * u ^ 2 * v * s) +\n    (p ^ 2 + p * q + q ^ 2 - p - q + 3) / (2 * u * v ^ 2 * s)) +\n  β * ((q ^ 2 + 3) / (u ^ 2 * (2 - c * u) * (v - u) * s)) +\n  γ * ((p ^ 2 + 3) / (v ^ 2 * (2 - c * v) * (v - u) * s))\n\ndef subcriticalCappedUnitDirections : Set ((ℝ × ℝ) × (ℝ × ℝ)) :=\n  {p | (0 < p.1.1 ∧ p.1.1 < p.1.2 ∧ p.1.2 ≤ 1) ∧ p.2.1 ^ 2 + p.2.2 ^ 2 = 1}\n\nnoncomputable def subcriticalOptimalCurvature (β γ c : ℝ) : ℝ :=\n  sInf ((fun p : (ℝ × ℝ) × (ℝ × ℝ) =>\n    iteratedDeriv 2 (fun r : ℝ => subcriticalNormalizedCost 1 β γ c (r • p.2 + p.1)) 0)\n    '' subcriticalCappedUnitDirections)\n\ndef subcriticalRadialNumerator (c : ℝ) : ℝ :=\n  40 - 76 * c + 53 * c ^ 2 - 24 * c ^ 3\n\nnoncomputable def subcriticalDiagonalCurvature (c m : ℝ) : ℝ :=\n  (8 - 7 * c * m + 6 * (c * m) ^ 2) / (2 * (1 - c * m) * m ^ 5)\n\nnoncomputable def subcriticalLeadingGap (c m : ℝ) : ℝ :=\n  ((c * m) ^ 2 - 2 * c * m + 4) / (4 * m ^ 2 * (2 - c * m) * (1 - c * m))\n\nnoncomputable def subcriticalLimitSlope (rho : ℝ) : ℝ :=\n  rho * (76 - 106 * rho + 72 * rho ^ 2) / (2 * (1 - rho) ^ 2)\n\ndef SubcriticalJointWeakGapClaim : Prop :=\n  ∀ (rho : ℝ), rho ∈ Ioo 0 1 → subcriticalRadialNumerator rho = 0 →\n  ∀ (cap : ℝ → ℝ), Tendsto cap (𝓝[>] 0) (𝓝 rho) →\n    (∀ᶠ e in 𝓝[>] 0, cap e ∈ Ioo 0 rho) →\n  ∀ (share : ℝ → ℝ), (∀ᶠ e in 𝓝[>] 0, share e ∈ Icc 0 1) →\n  let delta (e : ℝ) := rho / cap e - 1\n  Tendsto (fun e => e / (delta e) ^ 5) (𝓝[>] 0) (𝓝 0) →\n  let A := subcriticalLimitSlope rho\n  let b := subcriticalLeadingGap rho 1\n  let k := (3 * b / A) ^ ((4 : ℝ)⁻¹)\n  let L := (4 / 3) * A * k\n  Tendsto (fun e => (subcriticalOptimalCurvature (e * share e) (e * (1 - share e)) (cap e) -\n    subcriticalDiagonalCurvature (cap e) 1) / ((delta e) ^ (3 / 4 : ℝ) * e ^ (1 / 4 : ℝ)))\n    (𝓝[>] 0) (𝓝 L) ∧\n  0 < k ∧ A * k + b / k ^ 3 = L ∧ ∀ y : ℝ, 0 < y → L ≤ A * y + b / y ^ 3\n\ndef wishpool_target_prop : Prop := SubcriticalJointWeakGapClaim\n",
+    "state": "preparing",
+    "target_digest": "1f247c22136669e63a0d6743be38ee6d73d20d43575179c4c56a4b4fae2698ea"
+  },
+  "target_id": "proposition"
+}
