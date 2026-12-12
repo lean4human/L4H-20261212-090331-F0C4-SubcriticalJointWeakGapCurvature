@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The cap on the second depth is inclusive. Strict positivity of the first depth and strict depth ordering exclude the poles even at that endpoint.",
+      "clause": "normalized-cost",
+      "conclusion": "The curvature readout instantiates the displayed cost with one as the anchor coefficient and the two pathwise gap weights in their stated order.",
+      "definitions": "The three local definitions reproduce both depth complements and their sum. The four rational terms have the same numerators, denominators, and gap-weight order.",
+      "dependencies": "The frozen rational function agrees with the pinned normalized cost by unfolding the three local depth expressions and comparing each of the four terms.",
+      "hypotheses": "Eventually the cap lies strictly between zero and the root below one, so the ordered depth domain keeps all four denominators positive.",
+      "nonvacuity": "For instance one quarter and one half are strictly ordered admissible depths for every sufficiently small positive weight.",
+      "quantifiers": "The cost takes a real cap, ordered real depths, and two real gap weights with the anchor coefficient fixed at one in the curvature readout.",
+      "scope_and_credit": "The original issue specifies the normalized cost and unit anchor weight. The corresponding upstream cost definition supplies the explicit rational terms.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The set includes depths with second coordinate equal to one. The ambient line derivative uses the rational cost locally at the sample.",
+      "clause": "directional-infimum",
+      "conclusion": "The target takes the real infimum of this image. The derivative is of order two and evaluated at zero before taking the infimum.",
+      "definitions": "The image contains the second derivative at zero of the cost along the affine line with the chosen depth pair as origin and the chosen direction.",
+      "dependencies": "Unfolding the upstream depth triangle, Euclidean square, and line Hessian yields the same set and the same scalar-multiplication and addition order.",
+      "hypotheses": "The two depths satisfy strict ordering above zero with the larger depth at most one, and the sum of squared direction coordinates is one.",
+      "nonvacuity": "The two depths one quarter and one half and the direction with coordinates one and zero give a point of the domain.",
+      "quantifiers": "The infimum ranges over every feasible pair of real sample depths and every real Euclidean unit direction, separately at each positive weight.",
+      "scope_and_credit": "The normalized directional Hessian infimum is the observable specified in the gap and prediction section of the preregistration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The root and the cap conditions exclude the endpoints of their open intervals. Cap paths may approach the root nonmonotonically.",
+      "clause": "root-and-cap",
+      "conclusion": "The eventual cap membership in the open interval from zero to the root records both strict inequalities in the source.",
+      "definitions": "The radial numerator has coefficients forty, negative seventy-six, fifty-three, and negative twenty-four in increasing degree order.",
+      "dependencies": "The pinned root theorem gives uniqueness among real roots. The pinned limit theorem derives the root bracket and eventual cap positivity from its premises.",
+      "hypotheses": "The root belongs to the open unit interval and zeros that cubic. The cap tends to that root from the right neighborhood of zero in the path parameter.",
+      "nonvacuity": "The pinned root theorem supplies a root in a rational bracket strictly inside the unit interval, and a subcritical cap path can tend to it.",
+      "quantifiers": "The statement ranges over real roots in the open unit interval and over all real cap paths satisfying the specified right-limit conditions.",
+      "scope_and_credit": "The issue states the root bracket and eventual cap positivity in its prediction and explains their relationship to the formal premises in Premise scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both shares zero and one are admissible, so a single gap weight may vanish. Strict subcriticality gives a positive relative gap eventually.",
+      "clause": "share-and-rate",
+      "conclusion": "The limit clause evaluates the two gap weights as the current total weight times the share and times its complement, respectively.",
+      "definitions": "The relative gap is the radial root divided by the current cap minus one. The rate condition divides the small positive weight by its fifth power.",
+      "dependencies": "The pinned declaration quantifies over the same eventual share range, defines the same relative gap, and assumes the identical right-limit rate.",
+      "hypotheses": "Both eventual conditions and the two convergence statements use the right neighborhood of zero. The share is constrained only eventually.",
+      "nonvacuity": "A relative gap equal to the one-sixth power of the positive weight gives the required fifth-power rate when the cap is the root divided by one plus that gap.",
+      "quantifiers": "For each admissible cap path the target ranges over every real share path satisfying the eventual closed-interval condition and the same cap rate condition.",
+      "scope_and_credit": "The joint path regime and admissible endpoint shares are stated by the original issue author in the gap and prediction section.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Mean one is a limiting repeated-depth mean. The baseline value is an infimum of the pure-anchor readout on the strictly ordered domain.",
+      "clause": "pure-anchor-baseline",
+      "conclusion": "The limit subtracts the diagonal curvature at mean one evaluated with the current cap inside the function tending to the claimed limit.",
+      "definitions": "The displayed rational expression results from the diagonal-curvature formula at mean one. The cost for this baseline uses anchor weight one and zero gap weights.",
+      "dependencies": "The pinned joint theorem establishes the mean-one baseline and invokes the pure-anchor greatest-lower-bound theorem for the same cap.",
+      "hypotheses": "An eventually positive cap below the root lies below one, and the pure-anchor optimal mean in the pinned result is then one.",
+      "nonvacuity": "Feasible ordered samples with their upper depth equal to one can approach the repeated depth at one while maintaining strict ordering.",
+      "quantifiers": "The baseline is taken separately at the current cap of every admissible path for all sufficiently small positive gap weights.",
+      "scope_and_credit": "The original limit formula centers at the pure-anchor infimum at the moving cap, whose explicit rational value follows from the pinned diagonal formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The open interval for the root excludes a zero denominator, and the two positive coefficients cover endpoint as well as varying gap shares.",
+      "clause": "coefficients",
+      "conclusion": "The target plugs the leading-gap coefficient and twice the radial coefficient into both the limiting value and the scalar comparison.",
+      "definitions": "The leading-gap expression evaluated at mean one is the stated coefficient b. The target slope is twice the stated coefficient D.",
+      "dependencies": "The leading-gap definition is the pinned gap coefficient at mean one. The pinned joint theorem uses exactly the target radial slope.",
+      "hypotheses": "The root lies strictly between zero and one, so the factors one minus the root and two minus the root in these fractions are positive.",
+      "nonvacuity": "The pinned root theorem supplies a root in the given open interval. The proof candidate uses the positivity of both coefficient formulas.",
+      "quantifiers": "For every admissible root the two coefficients are determined solely by that root. Neither coefficient is quantified as a free parameter.",
+      "scope_and_credit": "Both explicit coefficients are stated in the prediction, and the coefficient correction preserves the two coefficients and the scalar objective.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive relative gap and positive weight give a positive scaling denominator eventually. The gap split includes both endpoint shares.",
+      "clause": "joint-limit",
+      "conclusion": "The Tendsto clause uses the right neighborhood of zero and the neighborhood of the corrected explicit value. The target slope is twice the displayed radial coefficient.",
+      "definitions": "The numerator is the joint curvature minus the pure-anchor baseline at the current cap. The denominator multiplies the three-quarter and one-quarter powers.",
+      "dependencies": "The pinned theorem proves this limit via a uniform lower estimate along localized samples and a matching admissible trial, with the same normalization.",
+      "hypotheses": "The rate hypothesis applies to the same cap path used in the curvature, the baseline, and the relative gap in the denominator.",
+      "nonvacuity": "The cap defined using a one-sixth-power relative gap and either constant endpoint share gives a concrete admissible path pair.",
+      "quantifiers": "Every pair of cap and share paths meeting the hypotheses gives the stated convergence as the total gap weight tends to zero from above.",
+      "scope_and_credit": "The original issue supplies the joint limit and its correction. The later pinned theorem and Blueprint document the proof of that limit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The scalar domain excludes zero and includes the given positive candidate. The lower-bound inequality permits equality at that candidate.",
+      "clause": "attained-scalar-minimum",
+      "conclusion": "The final conjunction gives positivity, equality at the named candidate, and a lower bound across the entire positive domain, establishing the exact minimum.",
+      "definitions": "Twice the radial coefficient times the variable plus the inverse-cube gap term gives the scalar objective. The candidate uses the corrected fourth root.",
+      "dependencies": "The proof candidate uses the fourth-power balance for attainment and factors the difference from the candidate value into a nonnegative expression.",
+      "hypotheses": "The root bracket makes both scalar coefficients positive, so the fourth-root base and every admissible cubed denominator are positive.",
+      "nonvacuity": "The candidate is itself in the minimization domain because its fourth root has positive base. Thus the asserted minimum has a feasible witness.",
+      "quantifiers": "The candidate is a positive real number, and the inequality compares its common value with the scalar objective at every positive real number.",
+      "scope_and_credit": "The issue author records the balance and corrected closed form in Coefficient correction. The later Blueprint records the same variational minimum.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "46ffe7fda75fd2f6b3b03160b25c2a922e96d55c40967a9c96939a207bdb16c4",
+  "repository": "lean4human/L4H-20261212-090331-F0C4-SubcriticalJointWeakGapCurvature",
+  "reviewer_operation": "site-review-sxLIy_fxF2RgUT7cq9Z2ZHZPCrQnU8oXbZC-kUWMH6M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The public issue body at its corrected snapshot supplies one joint pathwise prediction. Gap and prediction specifies the radial root, both paths, feasible directional Hessian infimum, centering, scaling, and scalar objective. Premise scope explains the equivalent root and positivity premises of the pinned theorem. Coefficient correction fixes the fourth-root denominator and specifies the scalar balance. The frozen text and Lean encode all of these obligations, including both endpoint shares and the attained scalar minimum. The localization and trial paragraphs describe how to prove this same prediction. Blueprint Theorem One Point One documents the subsequent proof and cites the precise Lean theorem.",
+  "source_digest": "c5c41d4812e0d103d15dd4c2b02317d57619437f984f78ec91647412ee1bfc14",
+  "target_id": "proposition"
+}
