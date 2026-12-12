@@ -24,6 +24,30 @@
           "value": "确定采样上限趋近径向阈值、总间隙权重沿同一路径消失时的首项曲率修正。"
         }
       },
+      "review": {
+        "boundary_cases": "The cap is eventually positive and strictly below the root. The share has both endpoints, and the scalar domain is strictly positive. The positive-weight neighborhood fixes the approach to zero.",
+        "correspondence": {
+          "conclusion": "The frozen proposition asserts the pathwise right-limit with the corrected explicit value, plus positivity of the named minimizer, attainment, and the lower bound over all positive scalar choices.",
+          "correspondence": "The issue and target use the same current cap in the Hessian and the centering term. The Lean radial slope is twice the coefficient in the issue. That substitution gives the corrected minimum and its explicit value.",
+          "definitions": "The frozen cost expands the pinned normalized cost at unit anchor weight. The directional infimum, diagonal baseline, leading gap, and radial coefficient use the corresponding pinned definitions.",
+          "hypotheses": "The root equation and interval, cap convergence and eventual strict subcriticality, closed share interval, and vanishing fifth-power ratio all appear in the frozen proposition.",
+          "reviewer": "site-review-sxLIy_fxF2RgUT7cq9Z2ZHZPCrQnU8oXbZC-kUWMH6M",
+          "scope": "The target is the entire corrected prediction of the public preregistration. Its two neighboring references address the fixed-cap and finite-offset regimes. The lower estimate and matching trial are proof obligations for the joint prediction.",
+          "source_statement": "Trureturing issue 43639 preregisters the joint curvature limit in Gap and prediction, clarifies the formal premises in Premise scope, and fixes the scalar closed form in Coefficient correction."
+        },
+        "dependencies": "The target uses Mathlib real powers, filters, directional derivatives, and real infima. The solution invokes the fixed Trureturing joint-limit theorem and proves the explicit scalar attainment and comparison in its second branch.",
+        "domains": "The root, path parameters, sample coordinates, directions, gap weights, and scalar variable are real. Sample depths are positive and strictly ordered, and the upper sample can equal one.",
+        "evidence": {
+          "audit_sha256": "2727e3a37087cf0527444441fa68ae2afe6b94eee549915f4c5404fabffd1adf",
+          "owner_pull_request": 1,
+          "proposal_sha256": "46ffe7fda75fd2f6b3b03160b25c2a922e96d55c40967a9c96939a207bdb16c4"
+        },
+        "nonvacuity": "The pinned radial theorem supplies the root. A cap given by the root divided by one plus the one-sixth power of the positive weight gives an admissible rate, and either constant endpoint share is possible. The curvature domain contains ordered depths and a coordinate unit direction.",
+        "preparer": "site-publication-284a925eb2aa0de2d5188730e810e906d6ed50cb",
+        "reviewer": "site-review-sxLIy_fxF2RgUT7cq9Z2ZHZPCrQnU8oXbZC-kUWMH6M",
+        "source_sha256": "c5c41d4812e0d103d15dd4c2b02317d57619437f984f78ec91647412ee1bfc14",
+        "target_digest": "1f247c22136669e63a0d6743be38ee6d73d20d43575179c4c56a4b4fae2698ea"
+      },
       "source": {
         "authors": [
           "macstudio-3[bot]"
@@ -34,7 +58,7 @@
         "revision": "284a925eb2aa0de2d5188730e810e906d6ed50cb",
         "sha256": "c5c41d4812e0d103d15dd4c2b02317d57619437f984f78ec91647412ee1bfc14"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1f247c22136669e63a0d6743be38ee6d73d20d43575179c4c56a4b4fae2698ea"
     }
   }
